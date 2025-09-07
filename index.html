@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inventory Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-slate-900 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-64 bg-slate-900 text-white flex flex-col p-6 transition-all duration-300">
+    <div class="text-2xl font-bold mb-6 flex justify-between items-center">📦<span class="ml-2">Merchant</span>
+      <button id="btnToggleSidebar" class="bg-slate-800 p-1 rounded-lg shadow-inner">⏪</button>
+    </div>
+    <nav class="space-y-2">
+      <a href="#" class="block px-3 py-2 rounded-lg soft-btn">📦 <span>Inventory</span></a>
+      <a href="#" class="block px-3 py-2 rounded-lg soft-btn">📊 <span>Dashboard</span></a>
+      <a href="#" class="block px-3 py-2 rounded-lg soft-btn">📑 <span>Reports</span></a>
+      <a href="#" class="block px-3 py-2 rounded-lg soft-btn">⚙️ <span>Settings</span></a>
+    </nav>
+    <div class="mt-auto pt-6 border-t border-slate-700 text-sm text-slate-400">
+      Data saved locally
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Top bar -->
+    <header class="bg-white shadow px-6 py-4 flex items-center justify-between">
+      <input id="search" placeholder="Search..." class="border px-3 py-2 rounded-lg w-72 soft-input" />
+      <div class="flex items-center gap-4">
+        <button id="btnHelp" class="soft-btn p-2">❓</button>
+        <div class="w-8 h-8 bg-slate-900 text-white grid place-items-center rounded-full">IP</div>
+      </div>
+    </header>
+
+    <!-- Stats cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 p-6">
+      <div class="soft-card">
+        <div class="text-sm text-slate-500">Items</div>
+        <div id="kItems" class="text-2xl font-bold">0</div>
+      </div>
+      <div class="soft-card">
+        <div class="text-sm text-slate-500">Total Qty</div>
+        <div id="kQty" class="text-2xl font-bold">0</div>
+      </div>
+      <div class="soft-card">
+        <div class="text-sm text-slate-500">Revenue</div>
+        <div id="kRev" class="text-2xl font-bold">₱0.00</div>
+      </div>
+      <div class="soft-card">
+        <div class="text-sm text-slate-500">Profit</div>
+        <div id="kProfit" class="text-2xl font-bold text-green-600">₱0.00</div>
+      </div>
+    </div>
+
+    <!-- Content area -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+
+      <!-- Inventory table -->
+      <section class="lg:col-span-2 soft-card overflow-x-auto">
+        <div class="mb-4 flex gap-2 flex-wrap">
+          <button id="btnAdd" class="soft-btn">+ Add Item</button>
+          <button id="btnAdd10" class="soft-btn">+10 Rows</button>
+          <button id="btnCreate" class="soft-btn">New Spreadsheet</button>
+          <button id="btnReset" class="soft-btn bg-red-500 text-white">Reset All</button>
+          <label class="soft-btn cursor-pointer">
+            Import CSV
+            <input id="fileImport" type="file" accept=".csv" class="hidden" />
+          </label>
+          <button id="btnExport" class="soft-btn">Export CSV</button>
+        </div>
+
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="p-2">Name</th>
+              <th class="p-2">Category</th>
+              <th class="p-2">Supplier</th>
+              <th class="p-2">Qty</th>
+              <th class="p-2">Unit Cost</th>
+              <th class="p-2">Unit Price</th>
+              <th class="p-2">Total Cost</th>
+              <th class="p-2">Total Revenue</th>
+              <th class="p-2">Profit</th>
+              <th class="p-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+          <tfoot>
+            <tr class="font-bold bg-slate-50">
+              <td colspan="3" class="p-2">Totals</td>
+              <td id="totalQtyCell" class="p-2">0</td>
+              <td></td>
+              <td></td>
+              <td id="totalCostCell" class="p-2">₱0.00</td>
+              <td id="totalRevCell" class="p-2">₱0.00</td>
+              <td id="totalProfitCell" class="p-2">₱0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <!-- Sidebar cards -->
+      <aside class="space-y-4">
+        <div id="helpPanel" class="soft-card hidden">
+          <h4 class="font-bold mb-2">How to use</h4>
+          <ol class="list-decimal list-inside space-y-1 text-sm">
+            <li>Click <b>+ Add Item</b> to create a row.</li>
+            <li>Enter Name, Category, Supplier, Quantity, Unit Cost, Unit Price.</li>
+            <li>Totals and profit update automatically.</li>
+            <li>Export or Import CSV files as needed.</li>
+          </ol>
+        </div>
+        <div class="soft-card">Advertisement</div>
+      </aside>
+    </main>
+
+    <footer class="text-center py-4 text-sm text-slate-500">
+      Built for merchants — local only, data stored in your browser
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
